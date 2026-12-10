@@ -1,3 +1,7 @@
+1.7.3-courier-26.0.0
+----------
+ * Infobip SMS sends the channel address in `sender` on `POST /sms/3/messages`
+
 1.7.2-courier-26.0.0
 ----------
   * Send Turn.io WhatsApp templates with media headers as template messages
