@@ -1,3 +1,8 @@
+Unreleased
+----------
+### Fixed
+ * Infobip SMS sends the channel address in `sender` on `POST /sms/3/messages`
+
 v26.2.1 (2026-06-16)
 -------------------------
  * Retry WhatsApp Cloud media upload errors (131053) instead of failing them

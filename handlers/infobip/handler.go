@@ -191,8 +191,9 @@ type v3OutboundPayload struct {
 	Messages []v3OutboundMessage `json:"messages"`
 }
 
+// SMS API v3 reads sender and ignores from.
 type v3OutboundMessage struct {
-	From         string                  `json:"from"`
+	Sender       string                  `json:"sender"`
 	Destinations []v3OutboundDestination `json:"destinations"`
 	Content      v3OutboundContent       `json:"content"`
 	Webhooks     *v3OutboundWebhooks     `json:"webhooks,omitempty"`
@@ -334,7 +335,7 @@ func (h *handler) Send(ctx context.Context, msg courier.MsgOut, res *courier.Sen
 		smsPayload := v3OutboundPayload{
 			Messages: []v3OutboundMessage{
 				{
-					From: msg.Channel().Address(),
+					Sender: msg.Channel().Address(),
 					Destinations: []v3OutboundDestination{
 						{
 							To:        strings.TrimLeft(msg.URN().Path(), "+"),
